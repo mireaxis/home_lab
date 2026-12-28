@@ -26,10 +26,10 @@ keycloakx:
 
   database:
     vendor: postgres
-    hostname: postgres.postgres.svc
+    hostname: postgres.mirecloud.com
     port: 5432
-    database: postgres
-    username: postgres
+    database: keycloak
+    username:  raguser
     existingSecret: byo-db-creds # Créé par l'ExternalSecret
     #tls:
     #- secretName: keycloak-tls-cert
