@@ -18,7 +18,7 @@
 ---
 
 ## Overview
-![MireCloud full-stack architecture](Articles/MireCloud-architecture-2026.svg)
+![MireCloud architecture: edge, GitOps, applications, observability, nodes and data](Articles/MireCloud-architecture-2026.svg)
 
 MireCloud is a multi-node Kubernetes homelab running across bare-metal and Proxmox-hosted nodes, built with production-oriented practices. Services are deployed declaratively via ArgoCD. Credentials are stored in HashiCorp Vault and synced into the cluster by External Secrets Operator. TLS certificates are issued and renewed automatically. DNS entries for Gateway routes are managed by ExternalDNS.
 
@@ -52,7 +52,7 @@ This infrastructure is documented in a technical blog series published on Medium
 ![MireCloud identity and private AI flow](Articles/MireCloud-oidc-ai-flow-2026.svg)
 
 
-> The diagrams predate the December 2026 changes: PostgreSQL now runs on a dedicated VM, Keycloak runs a single replica, and vLLM serves Qwen3-14B.
+> This identity diagram predates the December 2026 changes: Open WebUI and the RAG API are no longer deployed, Keycloak runs a single replica, and vLLM serves Qwen3-14B.
 
 The editable diagrams live in [`Articles/MireCloud-architecture-2026.svg`](Articles/MireCloud-architecture-2026.svg) and [`Articles/MireCloud-oidc-ai-flow-2026.svg`](Articles/MireCloud-oidc-ai-flow-2026.svg).
 
