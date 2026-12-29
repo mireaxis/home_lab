@@ -26,3 +26,10 @@ spec:
         duration: 15s
         factor: 2
         maxDuration: 3m
+  # Valeur par défaut ajoutée par la CRD KServe, absente du chart
+  ignoreDifferences:
+    - group: serving.kserve.io
+      kind: ClusterServingRuntime
+      jqPathExpressions:
+        - .spec.containers[]?.readinessProbe.httpGet.protocol
+        - .spec.containers[]?.startupProbe.httpGet.protocol
