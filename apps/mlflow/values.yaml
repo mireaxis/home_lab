@@ -1,24 +1,37 @@
+###############################################################################
+# MLFLOW
+###############################################################################
 mlflow:
-  # -- (int) Numbers of replicas
   replicaCount: 1
 
   image:
     repository: burakince/mlflow
     pullPolicy: IfNotPresent
     tag: ""
-  
 
+  #############################################################################
+  # ARTIFACT STORE - MINIO S3
+  #############################################################################
   artifactRoot:
     s3:
       enabled: true
       bucket: mlflow
-      awsAccessKeyId: "admin"
-      awsSecretAccessKey: "password"
 
+      existingSecret:
+        name: mlflow-s3-secret
+        keyOfAccessKeyId: S3_ACCESS_KEY
+        keyOfSecretAccessKey: S3_SECRET_KEY
+
+  #############################################################################
+  # ENVIRONMENT VARIABLES
+  #############################################################################
   extraEnvVars:
     MLFLOW_S3_ENDPOINT_URL: "http://minio.mirecloud.com:9000"
     MLFLOW_S3_IGNORE_TLS: "true"
-  # -- Configuration de la base de données (Postgres Externe)
+
+  #############################################################################
+  # BACKEND STORE - EXTERNAL POSTGRESQL
+  #############################################################################
   backendStore:
     postgres:
       enabled: true
@@ -26,35 +39,39 @@ mlflow:
       port: 5432
       database: "mlflow"
 
-    # Connexion au secret exiparé)
     existingDatabaseSecret:
       name: "postgres-database-secret"
       usernameKey: "usernameKey"
       passwordKey: "passwordKey"
 
-    # Migration automatique au démarrage
     databaseMigration: true
-  
 
-  # -- Configuration de l'Authentification (Basic Auth)
+  #############################################################################
+  # AUTHENTICATION - BASIC AUTH
+  #############################################################################
   auth:
     enabled: true
+
     existingAdminSecret:
       name: "mlflow-admin-credentials"
       usernameKey: "usernameKey"
       passwordKey: "passwordKey"
 
-
-  # -- LE FIX CRITIQUE --
-  # 1. On désactive les logs pour supprimer l'argument "--gunicorn-opts" incompatible
+  #############################################################################
+  # LOGGING
+  #############################################################################
   log:
     enabled: false
 
-  # 2. On configure Uvicorn pour accepter ton domaine
+  #############################################################################
+  # UVICORN / MLFLOW SERVER
+  #############################################################################
   extraArgs:
     allowedHosts: "*"
 
-  # -- Autres paramètres par défaut
+  #############################################################################
+  # KUBERNETES SERVICE
+  #############################################################################
   service:
     enabled: true
     type: ClusterIP
