@@ -1,0 +1,10 @@
+apiVersion: v2
+name: kserve-runtimes-wrapper
+description: ClusterServingRuntimes KServe
+type: application
+version: 1.0.0
+appVersion: "v0.21.0"
+dependencies:
+  - name: kserve-runtime-configs
+    version: "v0.21.0"
+    repository: "oci://ghcr.io/kserve/charts"

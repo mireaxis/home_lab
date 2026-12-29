@@ -1,0 +1,6 @@
+# De simples modèles de pods : rien ne tourne tant qu'aucune InferenceService
+# ne les utilise.
+kserve-runtime-configs:
+  kserve:
+    servingruntime:
+      enabled: true

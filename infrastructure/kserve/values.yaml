@@ -1,0 +1,17 @@
+kserve-resources:
+  kserve:
+    controller:
+      # Standard = Deployments/Services/HPA natifs (ni Knative ni Istio).
+      deploymentMode: Standard
+      gateway:
+        # URL : <nom>-<namespace>.kserve.mirecloud.com
+        # Un seul niveau de sous-domaine : couvert par le certificat wildcard.
+        domain: kserve.mirecloud.com
+        urlScheme: https
+        disableIstioVirtualHost: true
+        ingressGateway:
+          enableGatewayApi: true
+          # Gateway définie dans templates/gateway.yaml
+          kserveGateway: kserve/kserve-ingress-gateway
+          createGateway: false
+          className: cilium

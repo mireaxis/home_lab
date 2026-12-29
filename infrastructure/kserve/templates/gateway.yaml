@@ -1,0 +1,44 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: kserve-gateway-tls
+  namespace: kserve
+spec:
+  secretName: kserve-gateway-tls
+  issuerRef:
+    name: mirecloud-ca-issuer
+    kind: ClusterIssuer
+  commonName: "*.kserve.mirecloud.com"
+  dnsNames:
+    - "*.kserve.mirecloud.com"
+---
+# Gateway partagée : KServe crée une HTTPRoute dans le namespace de chaque
+# InferenceService, d'où allowedRoutes "All". external-dns publie les noms.
+# ATTENTION : aucune authentification, tout le LAN peut appeler les modèles.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: kserve-ingress-gateway
+  namespace: kserve
+spec:
+  gatewayClassName: cilium
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      hostname: "*.kserve.mirecloud.com"
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: "*.kserve.mirecloud.com"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: kserve-gateway-tls
+      allowedRoutes:
+        namespaces:
+          from: All

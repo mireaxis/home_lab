@@ -1,0 +1,10 @@
+apiVersion: v2
+name: kserve-wrapper
+description: Controleur KServe (mode Standard) + Gateway Cilium
+type: application
+version: 1.0.0
+appVersion: "v0.21.0"
+dependencies:
+  - name: kserve-resources
+    version: "v0.21.0"
+    repository: "oci://ghcr.io/kserve/charts"
