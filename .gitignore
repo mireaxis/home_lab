@@ -1,0 +1,12 @@
+# Fichiers de test, gardés en local seulement
+/gitlab.yaml
+/Dynamic-secret-vault/
+/apps/test-secret/
+/clusters/home-lab/rag-app.yaml
+/clusters/home-lab/grafana-stack-app.yaml
+
+# Secrets et configurations locales
+.env
+*.key
+*.pem
+kubeconfig*
