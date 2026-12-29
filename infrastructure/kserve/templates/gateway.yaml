@@ -39,6 +39,7 @@ spec:
         certificateRefs:
           - kind: Secret
             name: kserve-gateway-tls
+            group: ''
       allowedRoutes:
         namespaces:
           from: All
