@@ -13,6 +13,10 @@ mlflow:
   # ARTIFACT STORE - MINIO S3
   #############################################################################
   artifactRoot:
+    # Mode relais : le serveur MLflow écrit lui-même dans MinIO.
+    # Les clients (la CI) n'ont besoin d'aucune clé S3, seulement d'un compte MLflow.
+    proxiedArtifactStorage: true
+
     s3:
       enabled: true
       bucket: mlflow
@@ -56,6 +60,19 @@ mlflow:
       name: "mlflow-admin-credentials"
       usernameKey: "usernameKey"
       passwordKey: "passwordKey"
+
+    # Comptes et permissions dans PostgreSQL : sans ce bloc, ils vivent dans un
+    # fichier SQLite du conteneur et disparaissent à chaque redémarrage du pod.
+    # La base mlflow_auth doit exister avant (CREATE DATABASE ... OWNER ...).
+    postgres:
+      enabled: true
+      host: "postgres.mirecloud.com"
+      port: 5432
+      database: "mlflow_auth"
+      existingSecret:
+        name: "postgres-database-secret"
+        usernameKey: "usernameKey"
+        passwordKey: "passwordKey"
 
   #############################################################################
   # LOGGING
