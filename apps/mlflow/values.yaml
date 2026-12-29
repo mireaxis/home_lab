@@ -22,11 +22,11 @@ mlflow:
   backendStore:
     postgres:
       enabled: true
-      host: "postgres.postgres.svc"
+      host: "postgres.mirecloud.com"
       port: 5432
       database: "mlflow"
 
-    # Connexion au secret existant (celui qu'on a réparé)
+    # Connexion au secret exiparé)
     existingDatabaseSecret:
       name: "postgres-database-secret"
       usernameKey: "usernameKey"
