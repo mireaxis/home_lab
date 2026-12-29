@@ -10,3 +10,6 @@
 *.key
 *.pem
 kubeconfig*
+# Gitleaks - rapports locaux
+gitleaks-*.json
+gitlab.yaml
