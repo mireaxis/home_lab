@@ -12,6 +12,6 @@ kserve-resources:
         ingressGateway:
           enableGatewayApi: true
           # Gateway définie dans templates/gateway.yaml
-          kserveGateway: kserve/kserve-ingress-gateway
+          kserveGateway: kserve/kserve-gateway
           createGateway: false
           className: cilium
